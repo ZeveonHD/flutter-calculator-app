@@ -37,6 +37,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               child: SingleChildScrollView(
                 reverse: true,
                 child: Container(
+                  height: 200,
                   alignment: Alignment.bottomRight,
                   padding: const EdgeInsets.all(16),
                   child: Text(
@@ -206,6 +207,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       case ButtonValues.calculate:
         calculateInputs();
         return;
+      case ButtonValues.per:
+        percentInput();
+        return;
     }
   }
 
@@ -248,6 +252,35 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     setState(() {
       operand = value;
     });
+  }
+
+  String calculatePercent(String num) {
+    return (double.parse(num) * 100).toString();
+  }
+
+  void percentInput() {
+    if (number2 != null && number2!.isNotEmpty) {
+      // Calculate then convert
+      //final String num = calculatePercent(number2!);
+      setState(() {
+        calculateInputs();
+        final String num = calculatePercent(number1!);
+        number1 = num;
+      });
+      return;
+    }
+    if (operand != null && operand!.isNotEmpty) {
+      // Can't do anything
+      return;
+    }
+    if (number1 != null && number1!.isNotEmpty) {
+      // Convert first number to a percent
+      final String num = calculatePercent(number1!);
+      setState(() {
+        number1 = num;
+      });
+      return;
+    }
   }
 
   void calculateInputs() {
