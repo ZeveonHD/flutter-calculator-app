@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import './button_values.dart';
 
@@ -209,7 +207,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         return;
       case ButtonValues.per:
         percentInput();
-        return;
     }
   }
 
@@ -263,8 +260,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       // Calculate then convert
       //final String num = calculatePercent(number2!);
       setState(() {
+        String num = calculatePercent(number1!);
+        number1 = num;
+        num = calculatePercent(number2!);
+        number2 = num;
         calculateInputs();
-        final String num = calculatePercent(number1!);
+        num = calculatePercent(number1!);
         number1 = num;
       });
       return;
